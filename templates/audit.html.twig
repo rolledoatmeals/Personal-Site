@@ -164,10 +164,7 @@
 	function render(data) {
 		// A real report supersedes the sample.
 		var specimen = document.getElementById('audit-specimen');
-		if (specimen) {
-			specimen.hidden = true;
-			specimen.parentNode.classList.add('has-report');
-		}
+		if (specimen) specimen.hidden = true;
 
 		var score = data.score;
 		var scoreEl = document.getElementById('audit-score');
