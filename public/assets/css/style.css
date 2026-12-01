@@ -1860,6 +1860,20 @@ body.loaded .hero-links {
 /* .audit-specimen sets display:flex, which beats the [hidden] attribute,
    so the sample stayed on screen after a real report loaded. */
 .audit-specimen[hidden] { display: none }
+/* Once a real report loads the sample column is gone, so the pitch would sit
+   in the left half of an empty grid. Fall back to the centred single column
+   the page uses on phones, with the field and button back on one line. */
+.audit-split.has-report { grid-template-columns: 1fr; gap: 0; text-align: center }
+.audit-split.has-report .audit-title,
+.audit-split.has-report .audit-sub,
+.audit-split.has-report .audit-card,
+.audit-split.has-report .audit-checks { margin-left: auto; margin-right: auto }
+.audit-split.has-report .audit-checks,
+.audit-split.has-report .audit-type-row { justify-content: center }
+.audit-split.has-report .audit-form { flex-direction: row }
+@media (max-width: 560px) {
+	.audit-split.has-report .audit-form { flex-direction: column }
+}
 .audit-head { display: flex; align-items: center; gap: 1.6rem; margin-bottom: 1.6rem }
 .audit-score-wrap { position: relative; width: 110px; height: 110px; flex: 0 0 auto }
 .audit-ring { width: 110px; height: 110px; transform: rotate(-90deg) }
